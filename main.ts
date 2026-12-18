@@ -26,6 +26,11 @@ function assembleLine(): string {
   if (line.includes("\n")) {
     throw new Error("line must stay on one line");
   }
+  // The pitch only works while both halves survive assembly: the
+  // quoted excuse that carries the joke, and the download close.
+  if (!line.includes("'my cat hid my keys'") || !line.includes("download")) {
+    throw new Error("line lost its excuse or its download close");
+  }
   return line;
 }
 
